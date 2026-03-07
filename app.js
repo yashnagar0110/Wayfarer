@@ -1,4 +1,4 @@
-// Load environment variables from .env file in development
+
 if (process.env.NODE_ENV != "production") {
     require('dotenv').config();
 }
@@ -7,43 +7,43 @@ const express = require("express");
 const app = express();
 const mongoose = require("mongoose");
 
-const MONGO_URL = process.env.ATLASDB_URL; // MongoDB connection URL
+const MONGO_URL = process.env.ATLASDB_URL; 
 const path = require("path");
-const MethodOverride = require("method-override"); // Allow HTTP verbs like PUT/DELETE in forms
-const ejsMate = require("ejs-mate"); // EJS template engine with layouts support
-const ExpressError = require("./utils/ExpressError.js"); // Custom error handling class
-const session = require("express-session"); // Session middleware
-const MongoStore = require('connect-mongo'); // Store sessions in MongoDB
-const flash = require("connect-flash"); // Flash messages
-const passport = require("passport"); // Authentication middleware
-const LocalStrategy = require("passport-local"); // Local username/password strategy
-const User = require("./models/user.js"); // User model
+const MethodOverride = require("method-override"); 
+const ejsMate = require("ejs-mate"); 
+const ExpressError = require("./utils/ExpressError.js"); 
+const session = require("express-session");
+const MongoStore = require('connect-mongo'); 
+const flash = require("connect-flash"); 
+const passport = require("passport"); 
+const LocalStrategy = require("passport-local"); 
+const User = require("./models/user.js"); 
 
-// Route imports
+
 const listings = require("./routes/listing.js");
 const reviews = require("./routes/review.js");
 const userRouter = require("./routes/user.js");
 
-// View engine setup
+// View engine 
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 app.engine("ejs", ejsMate);
 
-// Middleware setup
+// Middleware 
 app.use(express.urlencoded({ extended: true })); // Parse form data
 app.use(MethodOverride("_method")); // Support ?_method=DELETE/PUT in forms
 app.use(express.static(path.join(__dirname, "/public"))); // Serve static files
 
-// Session store configuration
+// Session store 
 const store = MongoStore.create({
     mongoUrl: MONGO_URL,
     crypto: {
-        secret: process.env.SECRET // Encrypt session data
+        secret: process.env.SECRET 
     },
     touchAfter: 24 * 3600, // Reduce session update frequency
 });
 
-// Handle errors in session store
+
 store.on("error", (err) => {
     console.log("Error in mongo store", err);
 });
@@ -58,13 +58,13 @@ const sessOpt = {
 app.use(session(sessOpt));
 app.use(flash());
 
-// Passport authentication middleware
+// Passport authentication 
 app.use(passport.initialize());
 app.use(passport.session());
-passport.use(new LocalStrategy(User.authenticate())); // Use local auth with passport-local-mongoose
+passport.use(new LocalStrategy(User.authenticate())); 
 
-passport.serializeUser(User.serializeUser()); // Serialize user into session
-passport.deserializeUser(User.deserializeUser()); // Deserialize user from session
+passport.serializeUser(User.serializeUser()); 
+passport.deserializeUser(User.deserializeUser()); 
 
 // Global middleware to add user and flash messages to templates
 app.use((req, res, next) => {
