@@ -1,10 +1,9 @@
-## Wanderlust 
+## Wayfarer-Travelsnapshot 
 
 A full-stack web application built with **Node.js, Express, MongoDB, and EJS** for managing travel listings and reviews. Users can register, log in, create and manage listings, post reviews, and upload images using **Cloudinary**.
 
 ---
-Live Link : https://wanderlust-3-5n38.onrender.com/listings
-
+Live Link : https://wayfarer-travelsnapshot.onrender.com/listings
 ## 🚀 Features
 
 - User authentication with **Passport.js** (local strategy)
